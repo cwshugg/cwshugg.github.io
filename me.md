@@ -4,6 +4,8 @@ title: "About Me"
 permalink: /me
 extra_css:
   - /css/me.css
+extra_js:
+  - /script/me-skills.js
 ---
 
 # About Me
@@ -44,6 +46,17 @@ Thanks for stopping by!
             <li>
                 Leading innovations in AI-assisted/agentic software engineering
             </li>
+                <ul>
+                    <li>
+                        Building frameworks for accelerating software development with agents
+                    </li>
+                    <li>
+                        Standardizing AI practices and tooling across my org
+                    </li>
+                    <li>
+                        Automating incident investigation & management
+                    </li>
+                </ul>
         </ul>
     </div>
     <div class="career-entry">
@@ -94,82 +107,102 @@ Thanks for stopping by!
 
 ### Skills
 
-<div class="div-deck">
-<div class="div-main">
-<h6 class="color-text1">Technical</h6>
-<p class="text-skill">
-<code>Software Engineering</code>
-<code>Object-Oriented Programming</code>
-<code>Algorithms &amp; Data Structures</code><br>
-<code class="color-acc6">Model Context Protocol (MCP)</code><br>
-<code class="color-acc6">Agentic Development</code><br>
-<code class="color-acc3">Cryptography</code>
-<code class="color-acc3">Operating Systems</code>
-<code class="color-acc3">Processes</code>
-<code class="color-acc3">Multithreading</code>
-<code class="color-acc3">Memory Management</code>
-<code class="color-acc3">Networking</code>
-<code class="color-acc3">Virtualization</code>
-<code class="color-acc3">Linux Kernel</code><br>
-<code class="color-acc5">Fuzzing</code><br>
-<code class="color-acc2">Software Security</code>
-<code class="color-acc2">Threat Modeling</code>
-<code class="color-acc2">Cache Timing Attacks</code>
-<code class="color-acc2">Speculative Execution Attacks</code>
-</p>
-</div>
-<div class="div-main">
-<h6 class="color-text1">Languages</h6>
-<p class="text-skill">
-<code class="color-acc3">Rust</code>
-<code class="color-acc3">C</code>
-<code class="color-acc3">C++</code>
-<code class="color-acc3">x86 Assembly</code>
-<code class="color-acc3">Arm64 Assembly</code><br>
-<code>Python</code>
-<code>Bash Scripting</code>
-<code>PowerShell Scripting</code>
-<code>Java</code>
-<code>C#</code><br>
-<code class="color-acc4">JS/TS</code>
-<code class="color-acc4">HTML</code>
-<code class="color-acc4">CSS</code>
-<code class="color-acc4">Vim Script</code>
-</p>
-</div>
-<div class="div-main">
-<h6 class="color-text1">Software / Tools</h6>
-<p class="text-skill">
-<code>Linux</code>
-<code>Windows</code>
-<code>Bash</code>
-<code>WSL</code>
-<code>Git</code>
-<code>Vim</code><br>
-<code class="color-acc6">Copilot</code>
-<code class="color-acc6">AI Skills, Agents</code>
-<code class="color-acc3">GDB</code>
-<code class="color-acc3">WinDBG</code>
-<code class="color-acc3">Valgrind</code>
-<code class="color-acc3">QEMU</code>
-<code class="color-acc3">strace</code><br>
-<code class="color-acc5">libfuzzer</code>
-<code class="color-acc5">AFL/AFL++</code>
-<code class="color-acc5">cargo-fuzz</code>
-<code class="color-acc5">Radamsa</code>
-<code class="color-acc5">Wfuzz</code><br>
-<code class="color-acc2">Kali Linux</code>
-<code class="color-acc2">Burp Suite</code>
-<code class="color-acc2">nmap</code>
-<code class="color-acc2">tcpdump</code>
-<code class="color-acc2">Wireshark</code>
-<code class="color-acc2">John the Ripper</code><br>
-<code class="color-acc4">GitHub</code>
-<code class="color-acc4">Azure Web Portal</code>
-<code class="color-acc4">Azure CLI</code>
-<code class="color-acc4">Azure DevOps</code>
-</p>
-</div>
+<div class="skills-categories">
+<section class="skills-category skills-category--conceptual" aria-labelledby="skills-conceptual">
+    <div class="skills-cloud">
+        <div class="skills-sphere">
+            <h4 id="skills-conceptual">Conceptual</h4>
+        </div>
+        <ul class="skills-list" role="list">
+            <li class="skill-chip">Software Engineering</li>
+            <li class="skill-chip">Object-Oriented Programming</li>
+            <li class="skill-chip">Operating Systems</li>
+            <li class="skill-chip">Processes</li>
+            <li class="skill-chip">Multithreading</li>
+            <li class="skill-chip">Memory Management</li>
+            <li class="skill-chip">Networking</li>
+            <li class="skill-chip">Virtualization</li>
+            <li class="skill-chip">Algorithms &amp; Data Structures</li>
+            <li class="skill-chip">Linux Kernel</li>
+        </ul>
+    </div>
+</section>
+<section class="skills-category skills-category--security" aria-labelledby="skills-security">
+    <div class="skills-cloud">
+        <div class="skills-sphere">
+            <h4 id="skills-security">Security</h4>
+        </div>
+        <ul class="skills-list" role="list">
+            <li class="skill-chip">Software Security</li>
+            <li class="skill-chip">Cryptography</li>
+            <li class="skill-chip">Threat Modeling</li>
+            <li class="skill-chip">Fuzzing</li>
+            <li class="skill-chip skill-chip--linked"><a href="https://llvm.org/docs/LibFuzzer.html">libFuzzer</a></li>
+            <li class="skill-chip skill-chip--linked"><a href="https://aflplus.plus/">AFL/AFL++</a></li>
+            <li class="skill-chip skill-chip--linked"><a href="https://github.com/rust-fuzz/cargo-fuzz">cargo-fuzz</a></li>
+            <li class="skill-chip skill-chip--linked"><a href="https://nmap.org/">nmap</a></li>
+            <li class="skill-chip skill-chip--linked"><a href="https://www.tcpdump.org/">tcpdump</a></li>
+            <li class="skill-chip skill-chip--linked"><a href="https://www.wireshark.org/">Wireshark</a></li>
+            <li class="skill-chip skill-chip--linked"><a href="https://portswigger.net/burp">Burp Suite</a></li>
+            <li class="skill-chip">Cache Timing Attacks</li>
+            <li class="skill-chip">Speculative Execution Attacks</li>
+        </ul>
+    </div>
+</section>
+<section class="skills-category skills-category--ai" aria-labelledby="skills-ai">
+    <div class="skills-cloud">
+        <div class="skills-sphere">
+            <h4 id="skills-ai">AI</h4>
+        </div>
+        <ul class="skills-list" role="list">
+            <li class="skill-chip skill-chip--linked"><a href="https://modelcontextprotocol.io">Model Context Protocol (MCP)</a></li>
+            <li class="skill-chip skill-chip--linked"><a href="https://docs.github.com/en/copilot">GitHub Copilot</a></li>
+            <li class="skill-chip skill-chip--linked"><a href="https://agentskills.io">Skills</a></li>
+            <li class="skill-chip">Agents</li>
+            <li class="skill-chip">Multi-Agent Orchestration</li>
+            <li class="skill-chip">Software Factories</li>
+        </ul>
+    </div>
+</section>
+<section class="skills-category skills-category--languages" aria-labelledby="skills-languages">
+    <div class="skills-cloud">
+        <div class="skills-sphere">
+            <h4 id="skills-languages">Languages</h4>
+        </div>
+        <ul class="skills-list" role="list">
+            <li class="skill-chip skill-chip--linked"><a href="https://rust-lang.org">Rust</a></li>
+            <li class="skill-chip">C</li>
+            <li class="skill-chip">C++</li>
+            <li class="skill-chip">x86 Assembly</li>
+            <li class="skill-chip">Arm64 Assembly</li>
+            <li class="skill-chip skill-chip--linked"><a href="https://python.org">Python</a></li>
+            <li class="skill-chip skill-chip--linked"><a href="https://www.gnu.org/software/bash/">Bash Scripting</a></li>
+            <li class="skill-chip skill-chip--linked"><a href="https://learn.microsoft.com/en-us/powershell/scripting/overview">PowerShell Scripting</a></li>
+            <li class="skill-chip skill-chip--linked"><a href="https://dev.java/learn/">Java</a></li>
+            <li class="skill-chip skill-chip--linked"><a href="https://learn.microsoft.com/en-us/dotnet/csharp/">C#</a></li>
+            <li class="skill-chip skill-chip--linked"><a href="https://www.vim.org/">Vim Script</a></li>
+        </ul>
+    </div>
+</section>
+<section class="skills-category skills-category--tools" aria-labelledby="skills-tools">
+    <div class="skills-cloud">
+        <div class="skills-sphere">
+            <h4 id="skills-tools">Tools</h4>
+        </div>
+        <ul class="skills-list" role="list">
+            <li class="skill-chip skill-chip--linked"><a href="https://www.gnu.org/software/gdb/">GDB</a></li>
+            <li class="skill-chip skill-chip--linked"><a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/">WinDBG</a></li>
+            <li class="skill-chip skill-chip--linked"><a href="https://valgrind.org/">Valgrind</a></li>
+            <li class="skill-chip skill-chip--linked"><a href="https://www.qemu.org/documentation/">QEMU</a></li>
+            <li class="skill-chip skill-chip--linked"><a href="https://strace.io/">strace</a></li>
+            <li class="skill-chip skill-chip--linked"><a href="https://git-scm.com/docs">Git</a></li>
+            <li class="skill-chip skill-chip--linked"><a href="https://www.vim.org/">Vim</a></li>
+            <li class="skill-chip skill-chip--linked"><a href="https://docs.github.com/en">GitHub</a></li>
+            <li class="skill-chip skill-chip--linked"><a href="https://learn.microsoft.com/en-us/azure/azure-portal/azure-portal-overview">Azure CLI / Web Portal</a></li>
+            <li class="skill-chip skill-chip--linked"><a href="https://learn.microsoft.com/en-us/azure/devops/">Azure DevOps</a></li>
+        </ul>
+    </div>
+</section>
 </div>
 
 ---

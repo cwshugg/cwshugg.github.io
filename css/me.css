@@ -60,6 +60,214 @@
     line-height: 1.6;
 }
 
+/* Separate the clouds more than the lanes within each cloud. */
+.skills-categories {
+    display: grid;
+    gap: 3rem;
+}
+
+.skills-cloud {
+    --sphere-size: 8rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    width: 100%;
+    max-width: 42rem;
+    margin-inline: auto;
+}
+
+.skills-sphere {
+    display: grid;
+    place-items: center;
+    width: var(--sphere-size);
+    height: var(--sphere-size);
+    margin: 0 auto;
+    border-radius: 50%;
+    background-color: var(--skills-fill);
+    color: var(--skills-text, black);
+}
+
+.skills-sphere h4 {
+    margin: 0;
+    background-color: transparent;
+    color: inherit;
+    font-size: calc(var(--sphere-size) * var(--skills-title-scale));
+    line-height: 1.25;
+    text-align: center;
+}
+
+/* Title scales keep each label inside the circle, with more room for short names.
+   Chip fallbacks round the same-hue sRGB mixes to hex while keeping AA contrast. */
+.skills-category--conceptual {
+    --skills-fill: var(--color-accent2);
+    --skills-title-scale: 0.16;
+    --chip-accent-share: 55%;
+    --chip-fill-fallback: #8c7041;
+}
+
+.light-mode .skills-category--conceptual {
+    /* The retro light theme uses a darker gold accent. */
+    --chip-accent-share: 77%;
+    --chip-fill-fallback: #8e7024;
+}
+
+.skills-category--security {
+    --skills-fill: var(--color-accent3);
+    --skills-title-scale: 0.19;
+    --chip-accent-share: 75%;
+    --chip-fill-fallback: #be5256;
+}
+
+.skills-category--ai {
+    --skills-fill: var(--color-acc6);
+    --skills-title-scale: 0.34;
+    --chip-accent-share: 51%;
+    --chip-fill-fallback: #507e61;
+}
+
+.skills-category--languages {
+    --skills-fill: var(--color-accent1);
+    --skills-title-scale: 0.167;
+    --chip-accent-share: 99%;
+    --chip-fill-fallback: #227b9b;
+    /* White meets AA on the retro cerulean in either mode. */
+    --skills-text: white;
+}
+
+.skills-category--tools {
+    --skills-fill: var(--color-acc5);
+    --skills-title-scale: 0.25;
+    --chip-accent-share: 67%;
+    --chip-fill-fallback: #8668a8;
+}
+
+.skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.skill-chip {
+    --chip-padding: 0.2rem 0.55rem;
+    width: max-content;
+    /* Let long names wrap before their rotated bounds reach the cloud edges. */
+    max-width: calc(100% - 1.5rem);
+    margin: 0;
+    padding: var(--chip-padding);
+    border-radius: 0.25rem;
+    background-color: var(--chip-fill-fallback);
+    color: white;
+    font-family: var(--font-code);
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+
+/* Put the padding on the link so the entire linked chip is a hit target. */
+.skill-chip--linked {
+    padding: 0;
+}
+
+.skills-list .skill-chip--linked > a:any-link {
+    display: block;
+    padding: var(--chip-padding);
+    border-radius: inherit;
+    color: inherit;
+    font: inherit;
+    text-decoration: none;
+    outline: 1px dashed currentColor;
+    outline-offset: -3px;
+    transition: none;
+}
+
+.skills-list .skill-chip--linked > a:hover {
+    outline-style: solid;
+}
+
+.skills-list .skill-chip--linked > a:focus-visible {
+    outline: 2px solid currentColor;
+}
+
+@supports (background-color: color-mix(in srgb, white, black)) {
+    .skill-chip {
+        background-color: color-mix(in srgb, var(--skills-fill) var(--chip-accent-share), black);
+    }
+}
+
+/* Keep the semantic list in flow; its height reserves room for the whole cloud. */
+.skills-cloud--placed {
+    position: relative;
+    display: block;
+}
+
+.skills-cloud--placed .skills-list {
+    height: var(--skills-layout-height);
+}
+
+.skills-cloud--placed .skills-sphere {
+    position: absolute;
+    top: var(--skills-sphere-top);
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.skills-cloud--placed .skill-chip {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform: translate(var(--chip-x), var(--chip-y)) rotate(var(--chip-angle));
+}
+
+@supports (translate: 0px) {
+    /* Keep packing offsets out of the rotation animation, even during repacks. */
+    .skills-cloud--placed .skill-chip {
+        translate: var(--chip-x) var(--chip-y);
+        transform: rotate(var(--chip-angle));
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .skills-cloud--placed .skill-chip--waiting {
+            transform: rotate(0deg);
+        }
+
+        .skills-cloud--placed .skill-chip--entered {
+            /* Backwards fill keeps the chip flat throughout its stagger delay. */
+            animation: skills-chip-tilt 280ms ease-out var(--chip-tilt-delay) backwards;
+        }
+    }
+}
+
+@keyframes skills-chip-tilt {
+    from { transform: rotate(0deg); }
+}
+
+@media screen and (width < 40rem) {
+    .skills-cloud {
+        --sphere-size: 6.25rem;
+    }
+}
+
+@media (forced-colors: active) {
+    .skills-sphere,
+    .skill-chip {
+        /* Inset the outline so it cannot consume the reserved gaps. */
+        outline: 1px solid CanvasText;
+        outline-offset: -1px;
+        background-color: Canvas;
+        color: CanvasText;
+    }
+
+    .skill-chip--linked > a {
+        /* Use the chip's system text color for both the link and its focus ring. */
+        forced-color-adjust: none;
+    }
+}
+
 /* Responsive: narrow viewports */
 @media screen and (max-width: 480px) {
     .career-timeline {
