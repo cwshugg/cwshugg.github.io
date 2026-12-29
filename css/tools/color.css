@@ -39,6 +39,19 @@
     width: 100%;
 }
 
+.cp-eyedropper {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+#cp-eyedropper-status {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+}
+
 
 /* ==========================================================================
  * 2. Canvas & wheel

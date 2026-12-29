@@ -1,6 +1,6 @@
 // Color Picker — script/tools/color.js
 // Interactive RGB color picker with HSV wheel, sliders, text inputs,
-// and xterm 256-color palette with nearest-match highlighting.
+// native screen eyedropper, and xterm 256-color nearest-match highlighting.
 // ES5-compatible IIFE — no external dependencies.
 
 (function () {
@@ -568,11 +568,13 @@
      * converts to RGB, stores canonical state, and updates all other UI.
      *
      * @param {string} source  One of: "wheel", "slider", "numeric",
-     *                         "hex", "rgb", "xterm",
+     *                         "hex", "rgb", "xterm", "eyedropper",
      *                         "lightness-slider", "lightness-numeric",
      *                         or null (init).
+     * @param {string} [sampledHex]  sRGBHex from the native eyedropper.
+     * @returns {boolean} Whether the new color was applied.
      */
-    function updateFromSource(source) {
+    function updateFromSource(source, sampledHex) {
         var r = state.r, g = state.g, b = state.b;
         var parsed, val, lrgb, vn;
 
@@ -584,7 +586,7 @@
             state.g = lrgb.g;
             state.b = lrgb.b;
             updateUI(source);
-            return;
+            return true;
         }
         if (source === "lightness-numeric") {
             vn = parseInt(inputV.value, 10);
@@ -594,7 +596,7 @@
             state.g = lrgb.g;
             state.b = lrgb.b;
             updateUI(source);
-            return;
+            return true;
         }
 
         // -- RGB-based sources: read RGB, then sync HSV from result --
@@ -609,19 +611,24 @@
             g = isNaN(val) ? 0 : clamp(val, 0, 255);
             val = parseInt(inputB.value, 10);
             b = isNaN(val) ? 0 : clamp(val, 0, 255);
-        } else if (source === "hex") {
-            parsed = hexToRgb(inputHex.value.trim());
-            if (!parsed) { return; }  // invalid — leave state unchanged
+        } else if (source === "hex" || source === "eyedropper") {
+            // Native samples must be full #RRGGBB; manual input may be shorthand.
+            if (source === "eyedropper" &&
+                (typeof sampledHex !== "string" || sampledHex.length !== 7 || sampledHex[0] !== "#")) {
+                return false;
+            }
+            parsed = hexToRgb(source === "hex" ? inputHex.value.trim() : sampledHex);
+            if (!parsed) { return false; }
             r = parsed.r;
             g = parsed.g;
             b = parsed.b;
         } else if (source === "rgb") {
             var parts = inputRgb.value.split(",");
-            if (parts.length !== 3) { return; }
+            if (parts.length !== 3) { return false; }
             var rv = parseInt(parts[0].trim(), 10);
             var gv = parseInt(parts[1].trim(), 10);
             var bv = parseInt(parts[2].trim(), 10);
-            if (isNaN(rv) || isNaN(gv) || isNaN(bv)) { return; }
+            if (isNaN(rv) || isNaN(gv) || isNaN(bv)) { return false; }
             r = clamp(rv, 0, 255);
             g = clamp(gv, 0, 255);
             b = clamp(bv, 0, 255);
@@ -641,6 +648,7 @@
         state.v = hsv.v;
 
         updateUI(source);
+        return true;
     }
 
     /**
@@ -852,6 +860,58 @@
         updateFromSource("rgb");
     }
 
+    /** Enables native screen sampling when the browser exposes it securely. */
+    function initEyedropper() {
+        var button = document.getElementById("cp-eyedropper");
+        var status = document.getElementById("cp-eyedropper-status");
+        if (!button || !status || !window.isSecureContext || typeof window.EyeDropper !== "function") {
+            return;
+        }
+
+        var sampling = false;
+        var failureMessage = "Could not pick a screen color. Try again or use the controls below.";
+
+        /** Reports the outcome and makes the button available for another sample. */
+        function finishSampling(message) {
+            sampling = false;
+            button.removeAttribute("aria-disabled");
+            status.textContent = message;
+        }
+
+        /** Leaves the current color intact on cancellation or browser failure. */
+        function onSamplingError(error) {
+            finishSampling(error && error.name === "AbortError"
+                ? "Screen color selection canceled."
+                : failureMessage);
+        }
+
+        /** Opens the native picker directly from the button's activation. */
+        function onEyedropperClick() {
+            if (sampling) { return; }
+
+            // Keep keyboard focus in place while preventing duplicate opens.
+            sampling = true;
+            button.setAttribute("aria-disabled", "true");
+            status.textContent = "Select a screen color or press Escape to cancel.";
+            try {
+                new window.EyeDropper().open().then(function (sample) {
+                    // Use the picker update path without modifying the hex field first.
+                    if (!updateFromSource("eyedropper", sample && sample.sRGBHex)) {
+                        finishSampling(failureMessage);
+                        return;
+                    }
+                    finishSampling("Selected " + rgbToHex(state.r, state.g, state.b) + ".");
+                }).catch(onSamplingError);
+            } catch (error) {
+                onSamplingError(error);
+            }
+        }
+
+        button.addEventListener("click", onEyedropperClick);
+        button.disabled = false;
+        status.textContent = "";
+    }
+
     /**
      * Click handler for an xterm palette cell.
      * @param {number} idx  The xterm color index (0-255).
@@ -947,6 +1007,7 @@
 
         // -- Initial UI state --
         updateUI(null);
+        initEyedropper();
     }
 
     // Run initialization

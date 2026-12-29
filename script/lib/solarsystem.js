@@ -76,9 +76,10 @@
             width: 3                                // Orbit line width in pixels
         },
         labelStyle: {
-            font:   "14px 'Aldrich', 'Helvetica Neue', Arial, sans-serif",
-            color:  "rgba(255, 255, 255, 0.85)",
-            offset: 10                              // Pixels below the body center + radius
+            font:       "14px 'Aldrich', 'Helvetica Neue', Arial, sans-serif",
+            color:      "rgba(255, 255, 255, 0.85)",
+            offset:     10,                         // Pixels below the body center + radius
+            lineHeight: 17                          // Line spacing at reference width
         },
         hoverStyle: {
             enabled: true,                              // Enable/disable hover rim
@@ -94,6 +95,14 @@
     // ================================================================== //
     //  Utilities                                                           //
     // ================================================================== //
+
+    // Reuse the same centered anchor for every line of a body label.
+    function drawLabel(ctx, label, x, y, lineHeight) {
+        var lines = label.split("\n");
+        for (var i = 0; i < lines.length; i++) {
+            ctx.fillText(lines[i], x, y + i * lineHeight);
+        }
+    }
 
     /**
      * Returns true if the given image is fully loaded and ready to draw.
@@ -647,17 +656,18 @@
         ctx.textBaseline = "top";
 
         var scaledOffset = labelStyle.offset * scale;
+        var lineHeight   = labelStyle.lineHeight * scale;
 
         // Sun label
         if (sun.label) {
-            ctx.fillText(sun.label, sunX, sunY + sunR + scaledOffset);
+            drawLabel(ctx, sun.label, sunX, sunY + sunR + scaledOffset, lineHeight);
         }
 
         // Planet labels
         for (var k = 0; k < bodies.length; k++) {
             if (bodies[k].label) {
                 var pos = positions[k];
-                ctx.fillText(bodies[k].label, pos.x, pos.y + pos.r + scaledOffset);
+                drawLabel(ctx, bodies[k].label, pos.x, pos.y + pos.r + scaledOffset, lineHeight);
             }
         }
 

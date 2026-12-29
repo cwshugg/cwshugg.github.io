@@ -14,6 +14,7 @@ tags: [programming]
 
 After years of opening up Microsoft Paint, or using the first RGB wheel I could find online, I figured I'd go ahead and make one.
 Use this to pick a color in RGB or hex and view its values.
+Where your browser allows it, you can also pick a screen color from outside this page.
 
 <hr class="divider">
 
@@ -28,8 +29,13 @@ Use this to pick a color in RGB or hex and view its values.
         <div id="cp-preview" title="Color preview"></div>
     </div>
 
-    <!-- RGB sliders -->
     <div class="cp-controls">
+        <div class="cp-eyedropper">
+            <button id="cp-eyedropper" class="button-nav" type="button" aria-describedby="cp-eyedropper-status" disabled>Pick a screen color</button>
+            <span id="cp-eyedropper-status" role="status">Screen color sampling needs a supported browser and a secure connection. Use the wheel or enter a color below.</span>
+        </div>
+
+        <!-- RGB sliders -->
         <div class="cp-sliders">
             <div class="cp-slider-group">
                 <label for="cp-slider-r">R</label>
